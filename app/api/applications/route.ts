@@ -1,3 +1,5 @@
+import { guard } from "@/lib/admin";
+export const dynamic = "force-dynamic";
 import { NextRequest, NextResponse } from "next/server";
 import path from "path";
 import {
@@ -11,12 +13,15 @@ import {
 const MAX_RESUME_BYTES = 8 * 1024 * 1024; // 8 MB
 const ALLOWED_EXT = new Set([".pdf", ".doc", ".docx", ".txt", ".rtf"]);
 
-export async function GET() {
-  return NextResponse.json(await getApplications());
+export async function GET(req: NextRequest) {
+  const denied = guard(req);
+  if (denied) return denied;
+  return NextResponse.json(await getApplications(), { headers: { "Cache-Control": "private, no-store" } });
 }
 
 export async function POST(req: NextRequest) {
-  const form = await req.formData();
+  const form = await req.formData().catch(() => null);
+  if (!form) return NextResponse.json({ error: "Invalid form." }, { status: 400 });
   const jobId = String(form.get("jobId") || "");
   const name = String(form.get("name") || "").trim();
   const email = String(form.get("email") || "").trim();
@@ -24,7 +29,7 @@ export async function POST(req: NextRequest) {
   const note = String(form.get("note") || "").trim();
   const resume = form.get("resume");
 
-  if (!name || !email || !jobId || !(resume instanceof File)) {
+  if (!name || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email) || !jobId || !(resume instanceof File)) {
     return NextResponse.json(
       { error: "Name, email, and a resume file are required." },
       { status: 400 }

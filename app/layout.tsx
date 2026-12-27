@@ -1,18 +1,12 @@
 import type { Metadata } from "next";
-import { Inter, Barlow } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 
-const inter = Inter({ subsets: ["latin"], variable: "--font-sans" });
-const barlow = Barlow({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
-  variable: "--font-display",
-});
+const geist = localFont({ src: "./fonts/GeistVF.woff", variable: "--font-sans", weight: "100 900" });
 
 export const metadata: Metadata = {
-  title: "Analytical Data Solutions | Empowering the Leaders of Tomorrow",
-  description:
-    "Empowering the leaders of tomorrow through IT consulting, cloud infrastructure, data engineering, DevOps, and technical staffing.",
+  title: "Analytical Data Solutions",
+  description: "Texas IT consulting and technical staffing for data, cloud and application teams.",
   icons: {
     icon: [
       { url: "/favicon-16.png", sizes: "16x16", type: "image/png" },
@@ -31,7 +25,8 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body className={`${inter.variable} ${barlow.variable} font-sans antialiased`}>
+      <body className={`${geist.variable} font-sans antialiased`}>
+        <script defer src="/menu.js" />
         {children}
       </body>
     </html>

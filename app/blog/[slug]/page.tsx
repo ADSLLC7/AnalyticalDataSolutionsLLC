@@ -6,12 +6,12 @@ import SiteFooter from '@/components/site/SiteFooter';
 import { getPosts, getPostBySlug } from '@/lib/cms';
 import { tagColor } from '@/lib/tag-colors';
 
-type Props = { params: { slug: string } };
+type Props = { params: Promise<{ slug: string }> };
 
 export const dynamic = 'force-dynamic';
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const post = await getPostBySlug(params.slug);
+  const post = await getPostBySlug((await params).slug);
   if (!post) return { title: 'Post not found | Analytical Data Solutions' };
   return {
     title: `${post.title} | ADS Blog`,
@@ -20,7 +20,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function BlogPostPage({ params }: Props) {
-  const post = await getPostBySlug(params.slug);
+  const post = await getPostBySlug((await params).slug);
   if (!post) notFound();
 
   const others = (await getPosts()).filter((p) => p.slug !== post.slug).slice(0, 2);
@@ -29,11 +29,11 @@ export default async function BlogPostPage({ params }: Props) {
     <div className="mk">
       <SiteNav />
 
-      <main>
+      <main id="main">
         <article>
           <header className="mk-section" style={{ paddingBottom: 'clamp(2rem, 4vw, 3rem)' }}>
             <div className="mk-container" style={{ maxWidth: '820px' }}>
-              <Link href="/blog" className="mk-link" style={{ fontSize: '0.875rem' }}>
+              <Link prefetch={false} href="/blog" className="mk-link" style={{ fontSize: '0.875rem' }}>
                 <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden style={{ transform: 'rotate(180deg)' }}>
                   <path d="M3 7h8M8 4l3 3-3 3" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
                 </svg>
@@ -82,7 +82,7 @@ export default async function BlogPostPage({ params }: Props) {
             </h2>
             <div className="mk-grid-cards">
               {others.map((p) => (
-                <Link key={p.slug} href={`/blog/${p.slug}`} style={{ textDecoration: 'none', color: 'inherit', display: 'block' }}>
+                <Link prefetch={false} key={p.slug} href={`/blog/${p.slug}`} style={{ textDecoration: 'none', color: 'inherit', display: 'block' }}>
                   <article
                     className="mk-lift"
                     style={{
@@ -93,7 +93,7 @@ export default async function BlogPostPage({ params }: Props) {
                       display: 'flex',
                       flexDirection: 'column',
                       gap: '0.7rem',
-                      background: 'oklch(1 0 0)',
+                      background: 'var(--mk-surface)',
                     }}
                   >
                     <span className="mk-tag" style={{ background: tagColor(p.tag).bg, color: tagColor(p.tag).fg }}>

@@ -1,3 +1,5 @@
+import { guard } from "@/lib/admin";
+export const dynamic = "force-dynamic";
 import { NextRequest, NextResponse } from "next/server";
 import { getPosts, savePost, type Post } from "@/lib/cms";
 
@@ -10,6 +12,8 @@ export async function GET() {
 }
 
 export async function POST(req: NextRequest) {
+  const denied = guard(req);
+  if (denied) return denied;
   const body = await req.json();
   if (!body.title || !body.excerpt || !body.body) {
     return NextResponse.json(

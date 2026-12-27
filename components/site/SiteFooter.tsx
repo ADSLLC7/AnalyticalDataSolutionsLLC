@@ -23,14 +23,7 @@ export default function SiteFooter() {
   return (
     <footer className="mk-deep-band" style={{ marginTop: 'auto' }}>
       <div className="mk-container" style={{ paddingBlock: 'clamp(2.75rem, 5vw, 4rem)' }}>
-        <div
-          style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))',
-            gap: '2.5rem',
-            alignItems: 'start',
-          }}
-        >
+        <div className="footer-grid">
           <div>
             <div style={{ marginBottom: '1.1rem' }}>
               <Logo size={38} onDark stacked />
@@ -39,12 +32,6 @@ export default function SiteFooter() {
               Analytical Data Solutions LLC provides IT consulting and technical
             staffing for mid-market companies and growth-stage startups.
             </p>
-            <a
-              href="mailto:hr@analyticaldatasolution.com"
-              style={{ color: 'var(--mk-on-deep)', fontWeight: 600, fontSize: '0.875rem', textDecoration: 'none' }}
-            >
-              hr@analyticaldatasolution.com
-            </a>
           </div>
 
           {COLUMNS.map((col) => (
@@ -53,7 +40,7 @@ export default function SiteFooter() {
               <ul style={{ listStyle: 'none', margin: 0, padding: 0, display: 'flex', flexDirection: 'column', gap: '0.6rem' }}>
                 {col.links.map((l) => (
                   <li key={l.href}>
-                    <Link
+                    <Link prefetch={false}
                       href={l.href}
                       style={{ color: 'var(--mk-on-deep-muted)', fontSize: '0.875rem', textDecoration: 'none' }}
                     >
@@ -68,9 +55,7 @@ export default function SiteFooter() {
           <div>
             <p style={{ fontWeight: 700, fontSize: '0.875rem', margin: '0 0 0.9rem' }}>Office</p>
             <p style={{ fontSize: '0.875rem', lineHeight: 1.7, color: 'var(--mk-on-deep-muted)', margin: 0 }}>
-              520 Central Parkway East, STE 107
-              <br />
-              Plano, TX 75074
+              Plano, Texas
             </p>
           </div>
         </div>

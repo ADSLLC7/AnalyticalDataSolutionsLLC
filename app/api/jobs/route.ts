@@ -1,11 +1,15 @@
+import { guard, authenticated } from "@/lib/admin";
+export const dynamic = "force-dynamic";
 import { NextRequest, NextResponse } from "next/server";
-import { getJobs, saveJob, type Job } from "@/lib/cms";
+import { getJobs, getOpenJobs, saveJob, type Job } from "@/lib/cms";
 
-export async function GET() {
-  return NextResponse.json(await getJobs());
+export async function GET(req: NextRequest) {
+  return NextResponse.json(authenticated(req.headers) ? await getJobs() : await getOpenJobs(), { headers: { "Cache-Control": "private, no-store" } });
 }
 
 export async function POST(req: NextRequest) {
+  const denied = guard(req);
+  if (denied) return denied;
   const body = await req.json();
   if (!body.title || !body.location || !body.summary) {
     return NextResponse.json(

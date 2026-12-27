@@ -138,7 +138,7 @@ export default function StickyServices() {
           ))}
         </div>
 
-        <Link href="/services" className="mk-link" style={{ marginTop: '2rem' }}>
+        <Link prefetch={false} href="/services" className="mk-link" style={{ marginTop: '2rem' }}>
           All services <ArrowIcon />
         </Link>
       </div>
