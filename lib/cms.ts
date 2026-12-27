@@ -115,7 +115,6 @@ async function readStore<T>(file: string, fallback: T): Promise<T> {
       throw new Error("CMS read failed");
     }
   }
-  await ensureDataDir();
   const fp = path.join(DATA_DIR, file);
   try {
     const raw = await fs.readFile(fp, "utf-8");

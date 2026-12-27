@@ -20,6 +20,9 @@ export async function GET(req: NextRequest) {
 }
 
 export async function POST(req: NextRequest) {
+  if (process.env.ADS_FIXTURES === "1" && process.env.VERCEL === "1") {
+    return NextResponse.json({ error: "Submissions are disabled on staging." }, { status: 503 });
+  }
   const form = await req.formData().catch(() => null);
   if (!form) return NextResponse.json({ error: "Invalid form." }, { status: 400 });
   const jobId = String(form.get("jobId") || "");

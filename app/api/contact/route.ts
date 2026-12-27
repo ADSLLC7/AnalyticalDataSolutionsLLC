@@ -2,6 +2,9 @@ import { NextRequest, NextResponse } from "next/server";
 import { saveMessage, type ContactMessage } from "@/lib/cms";
 
 export async function POST(req: NextRequest) {
+  if (process.env.ADS_FIXTURES === "1" && process.env.VERCEL === "1") {
+    return NextResponse.json({ error: "Submissions are disabled on staging." }, { status: 503 });
+  }
   const body = await req.json().catch(() => null);
   if (!body || typeof body !== "object") return NextResponse.json({ error: "Invalid request." }, { status: 400 });
   const name = String(body.name || "").trim();
