@@ -44,12 +44,11 @@ export default function ApplyForm({ jobId, jobTitle }: { jobId: string; jobTitle
       >
         <h3 className="mk-h3" style={{ marginBottom: '0.6rem' }}>Application received</h3>
         <p className="mk-body" style={{ margin: 0 }}>
-          Thanks for applying to {jobTitle}. Your resume is with our recruiting
-          team; if the fit looks right, you&apos;ll hear from us within a week.
+          Thank you for applying to {jobTitle}. Your resume has been received.
         </p>
         <button
           className="mk-btn-ghost"
-          style={{ marginTop: '1.25rem', background: 'oklch(1 0 0)' }}
+          style={{ marginTop: '1.25rem', background: 'var(--mk-surface)' }}
           onClick={() => setStatus('idle')}
         >
           Submit another application
@@ -90,7 +89,7 @@ export default function ApplyForm({ jobId, jobTitle }: { jobId: string; jobTitle
             borderRadius: '6px',
             padding: '0.9rem 1rem',
             cursor: 'pointer',
-            background: 'oklch(1 0 0)',
+            background: 'var(--mk-surface)',
           }}
         >
           <span className="mk-btn-ghost" style={{ padding: '0.4rem 0.9rem', fontSize: '0.825rem', pointerEvents: 'none' }}>

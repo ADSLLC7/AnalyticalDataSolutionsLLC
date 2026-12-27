@@ -45,7 +45,8 @@ export default function JobsAdminPage() {
   }, []);
 
   useEffect(() => {
-    load();
+    const timer = window.setTimeout(load, 0);
+    return () => window.clearTimeout(timer);
   }, [load]);
 
   function startEdit(job: Job) {

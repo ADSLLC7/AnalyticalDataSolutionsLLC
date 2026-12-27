@@ -1,26 +1,34 @@
-import type { Metadata } from 'next';
+import Head from "next/head";
 import Link from 'next/link';
 import SiteNav from '@/components/site/SiteNav';
 import SiteFooter from '@/components/site/SiteFooter';
-import Reveal from '@/components/site/Reveal';
 import { getOpenJobs } from '@/lib/cms';
 
-export const metadata: Metadata = {
+// This overview uses native navigation. Keep application forms on the App Router.
+export const config = { runtime: "nodejs", unstable_runtimeJS: false };
+
+const metadata = {
   title: 'Careers | Analytical Data Solutions',
   description:
     'Open roles at Analytical Data Solutions: cloud engineering, data engineering, DevOps, integration, and technical recruiting.',
 };
 
-export const dynamic = 'force-dynamic';
 
-export default async function CareersPage() {
-  const jobs = await getOpenJobs();
+export async function getServerSideProps() {
+  return { props: { jobs: await getOpenJobs() } };
+}
+
+export default function CareersPage({jobs}: Awaited<ReturnType<typeof getServerSideProps>>["props"]) {
 
   return (
     <div className="mk">
-      <SiteNav />
+      <Head>
+        <title>{metadata.title}</title>
+        <meta name="description" content={metadata.description} />
+      </Head>
+      <SiteNav current="/careers" />
 
-      <main>
+      <main id="main">
         <section style={{ paddingBlock: 'clamp(2.5rem, 5vw, 4rem)' }}>
           <div className="mk-container mk-split" style={{ alignItems: 'center' }}>
             <div>
@@ -28,27 +36,14 @@ export default async function CareersPage() {
                 Careers
               </h1>
               <p className="mk-lead hero-line" style={{ marginTop: '1.25rem' }}>
-                Build your career at Analytical Data Solutions LLC: real
-                projects, direct mentorship, and clients who build things.
-                Every application gets a human read; if it&apos;s a fit, you
-                hear from us within a week.
-              </p>
-              <p className="mk-body hero-line" style={{ marginTop: '1rem', fontSize: '0.9rem' }}>
-                HR, onboarding, timesheets, and immigration compliance are
-                managed through OnBlick, so your paperwork is never the thing
-                holding you up.
+                Explore open positions by location and specialty. Select a role to review the requirements and apply.
               </p>
             </div>
-            <img
-              className="hero-line"
-              src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=1000&q=80"
-              alt="Team members working together at a shared table, laptops open"
-              style={{ width: '100%', aspectRatio: '3 / 2', maxHeight: '340px', objectFit: 'cover', borderRadius: '14px', display: 'block' }}
-            />
+            <p className="count">{String(jobs.length).padStart(2, '0')} <span>open {jobs.length === 1 ? 'role' : 'roles'}</span></p>
           </div>
         </section>
 
-        <section className="mk-section" style={{ paddingTop: 0 }}>
+        <section className="openings mk-section">
           <div className="mk-container">
             {jobs.length === 0 ? (
               <div
@@ -61,19 +56,14 @@ export default async function CareersPage() {
               >
                 <h2 className="mk-h3" style={{ marginBottom: '0.7rem' }}>No open roles right now</h2>
                 <p className="mk-body" style={{ margin: '0 auto' }}>
-                  We post every opening here first. Check back soon, or send a
-                  note to{' '}
-                  <a href="mailto:hr@analyticaldatasolution.com" className="mk-link" style={{ display: 'inline' }}>
-                    hr@analyticaldatasolution.com
-                  </a>{' '}
-                  and we&apos;ll keep your resume on file.
+                  Check back for openings or <Link prefetch={false} href="/contact" className="mk-link">contact the team</Link>.
                 </p>
               </div>
             ) : (
               <div style={{ borderTop: '1px solid var(--mk-border)' }}>
-                {jobs.map((job, i) => (
-                  <Reveal key={job.id} delay={i * 40}>
-                    <Link
+                {jobs.map((job) => (
+                  <div key={job.id}>
+                    <Link prefetch={false}
                       href={`/careers/${job.id}`}
                       style={{ textDecoration: 'none', color: 'inherit', display: 'block' }}
                     >
@@ -98,7 +88,7 @@ export default async function CareersPage() {
                         </span>
                       </div>
                     </Link>
-                  </Reveal>
+                  </div>
                 ))}
               </div>
             )}

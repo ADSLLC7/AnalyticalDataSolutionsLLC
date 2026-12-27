@@ -45,8 +45,7 @@ export default function ContactForm() {
       >
         <h3 className="mk-h3" style={{ marginBottom: '0.6rem' }}>Message sent</h3>
         <p className="mk-body" style={{ margin: 0 }}>
-          Thanks for reaching out. Someone from our team reads every message
-          and will reply within one business day.
+          Thank you. Your message has been recorded.
         </p>
       </div>
     );

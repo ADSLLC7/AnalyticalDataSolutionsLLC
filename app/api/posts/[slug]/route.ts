@@ -1,16 +1,20 @@
+import { guard } from "@/lib/admin";
+export const dynamic = "force-dynamic";
 import { NextRequest, NextResponse } from "next/server";
 import { getPostBySlug, savePost, deletePost } from "@/lib/cms";
 
-type Params = { params: { slug: string } };
+type Params = { params: Promise<{ slug: string }> };
 
-export async function GET(_req: NextRequest, { params }: Params) {
-  const post = await getPostBySlug(params.slug);
+export async function GET(req: NextRequest, { params }: Params) {
+  const post = await getPostBySlug((await params).slug);
   if (!post) return NextResponse.json({ error: "Not found" }, { status: 404 });
   return NextResponse.json(post);
 }
 
 export async function PATCH(req: NextRequest, { params }: Params) {
-  const post = await getPostBySlug(params.slug);
+  const denied = guard(req);
+  if (denied) return denied;
+  const post = await getPostBySlug((await params).slug);
   if (!post) return NextResponse.json({ error: "Not found" }, { status: 404 });
   const patch = await req.json();
   if (typeof patch.body === "string") {
@@ -21,7 +25,9 @@ export async function PATCH(req: NextRequest, { params }: Params) {
   return NextResponse.json(updated);
 }
 
-export async function DELETE(_req: NextRequest, { params }: Params) {
-  await deletePost(params.slug);
+export async function DELETE(req: NextRequest, { params }: Params) {
+  const denied = guard(req);
+  if (denied) return denied;
+  await deletePost((await params).slug);
   return NextResponse.json({ ok: true });
 }

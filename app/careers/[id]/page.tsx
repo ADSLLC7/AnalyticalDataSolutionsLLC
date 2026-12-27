@@ -8,11 +8,11 @@ import { getJob } from '@/lib/cms';
 
 export const dynamic = 'force-dynamic';
 
-type Props = { params: { id: string } };
+type Props = { params: Promise<{ id: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const job = await getJob(params.id);
-  if (!job) return { title: 'Role not found | Analytical Data Solutions' };
+  const job = await getJob((await params).id);
+  if (!job || job.status !== 'open') return { title: 'Role not found | Analytical Data Solutions' };
   return {
     title: `${job.title} | Careers at Analytical Data Solutions`,
     description: job.summary,
@@ -20,17 +20,17 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function JobPage({ params }: Props) {
-  const job = await getJob(params.id);
+  const job = await getJob((await params).id);
   if (!job || job.status !== 'open') notFound();
 
   return (
     <div className="mk">
       <SiteNav />
 
-      <main>
+      <main id="main">
         <section className="mk-section" style={{ paddingBottom: 'clamp(2rem, 4vw, 3rem)' }}>
           <div className="mk-container">
-            <Link href="/careers" className="mk-link" style={{ fontSize: '0.875rem' }}>
+            <Link prefetch={false} href="/careers" className="mk-link" style={{ fontSize: '0.875rem' }}>
               <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden style={{ transform: 'rotate(180deg)' }}>
                 <path d="M3 7h8M8 4l3 3-3 3" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
               </svg>
@@ -100,7 +100,7 @@ export default async function JobPage({ params }: Props) {
             >
               <h2 className="mk-h3" style={{ marginBottom: '0.4rem' }}>Apply for this role</h2>
               <p className="mk-body" style={{ fontSize: '0.875rem', margin: '0 0 1.5rem' }}>
-                Attach your resume; everything else is optional.
+                Enter your name and email, then attach your resume.
               </p>
               <ApplyForm jobId={job.id} jobTitle={job.title} />
             </div>
