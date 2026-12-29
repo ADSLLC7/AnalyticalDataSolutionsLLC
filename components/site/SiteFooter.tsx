@@ -54,9 +54,11 @@ export default function SiteFooter() {
 
           <div>
             <p style={{ fontWeight: 700, fontSize: '0.875rem', margin: '0 0 0.9rem' }}>Office</p>
-            <p style={{ fontSize: '0.875rem', lineHeight: 1.7, color: 'var(--mk-on-deep-muted)', margin: 0 }}>
-              Plano, Texas
-            </p>
+            <address style={{ fontStyle: 'normal', fontSize: '0.875rem', lineHeight: 1.7, color: 'var(--mk-on-deep-muted)', margin: 0 }}>
+              520 Central Parkway East,<br />
+              Suite 107,<br />
+              Plano, TX 75074
+            </address>
           </div>
         </div>
 
